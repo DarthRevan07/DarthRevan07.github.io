@@ -1,14 +1,15 @@
-# darthrevan07.github.io
+# personal-webpage
 
 My personal site: a short bio, a timeline of my work, and the story behind each project. Plain HTML and CSS, with no build step.
 
 ## Publish
 
-1. On GitHub, create an empty public repository named `DarthRevan07.github.io`.
-2. Push this folder to its `main` branch.
-3. If the site isn't live after a few minutes, open Settings, then Pages, and set the source to the `main` branch, root folder.
+1. Push this folder to the `main` branch of `DarthRevan07/personal-webpage`.
+2. On GitHub, open Settings, then Pages. Choose "Deploy from a branch", then `main` and `/ (root)`, and save.
 
-It will appear at https://darthrevan07.github.io/.
+It will appear at https://darthrevan07.github.io/personal-webpage/.
+
+If the repository is renamed, the address changes, so update the jet report link inside `files/cv.pdf`.
 
 ## Edit
 
