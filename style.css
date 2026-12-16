@@ -4,7 +4,8 @@
 
 :root{
   --ink:#1b2a4a; --soft:#53617c; --line:#d5deeb; --wash:#eef3f9; --paper:#fff;
-  --rep:#2b5aa6; --hum:#c3283d;
+  --rep:#2b5aa6;                         /* links */
+  --edu:#1b2a4a; --exp:#3f78d1; --train:#a65f00; --covid:#c3283d;
   --start:2021; --years:6;              /* timeline axis */
   --sans:"Familjen Grotesk",system-ui,sans-serif;
   --serif:"Literata",Georgia,serif;
@@ -18,7 +19,6 @@ a{color:inherit;text-decoration-color:var(--rep);text-decoration-thickness:1.5px
 a:hover{color:var(--rep)}
 a:focus-visible{outline:3px solid var(--rep);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:2}
-strong.rep{color:var(--rep)}strong.hum{color:var(--hum)}
 
 .intro,.work,.stories,.list,footer{width:min(1080px,100% - 3rem);margin-inline:auto}
 
@@ -31,27 +31,36 @@ h1{font-size:clamp(2.7rem,7vw,4.6rem);font-weight:600;letter-spacing:-.035em;mar
 .contact .cv{background:var(--ink);color:#fff;text-decoration:none;padding:.4rem 1rem}
 .contact .cv:hover{background:var(--rep)}
 
-/* Barcode */
-.work{background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(0 -100vmax);padding-block:clamp(2.75rem,6vw,4.5rem)}
+/* Timeline */
+.edu{--c:var(--edu)}.exp{--c:var(--exp)}.train{--c:var(--train)}.covid{--c:var(--covid)}
+.work{--label:9.5rem;background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(0 -100vmax);padding-block:clamp(2.75rem,6vw,4.5rem)}
 h2{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:600;letter-spacing:-.02em}
-.lede{max-width:60ch;margin:.9rem 0 2.2rem}
-.barcode{--label:9.5rem;list-style:none;margin:0;padding:0}
+.lede{max-width:60ch;margin:.9rem 0 2rem}
+.barcode,.quiver{list-style:none;margin:0;padding:0}
 .barcode a{display:grid;grid-template-columns:var(--label) 1fr;align-items:center;text-decoration:none;font-family:var(--sans);color:var(--ink)}
-.name{font-weight:500;font-size:1.1rem;line-height:1.25;padding-right:1.25rem}
+.name{font-weight:500;font-size:1.1rem;line-height:1.25;padding-right:1rem}
 .when{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.track{position:relative;height:3.4rem;background:repeating-linear-gradient(90deg,#b9c6da 0 1px,transparent 1px calc(100%/var(--years)))}
+.track{position:relative;height:2.9rem;background:repeating-linear-gradient(90deg,#c9d4e4 0 1px,transparent 1px calc(100%/var(--years)))}
 .bar,.dot{position:absolute;top:50%;translate:0 -50%;background:var(--c);transition:height .15s}
-.bar{left:calc((var(--from) - var(--start))/var(--years)*100%);right:calc(100% - (var(--to) - var(--start))/var(--years)*100%);height:1rem}
-.bar.earlier{left:0;clip-path:polygon(.7rem 0,100% 0,100% 100%,.7rem 100%,0 50%)}
-.bar.ongoing{right:0;clip-path:polygon(0 0,calc(100% - .7rem) 0,100% 50%,calc(100% - .7rem) 100%,0 100%)}
-.dot{left:calc((var(--at) - var(--start))/var(--years)*100%);width:1rem;height:1rem;margin-left:-.5rem;border-radius:50%}
-.barcode .edu,.stories .edu{--c:var(--ink)}.barcode .rep,.stories .rep{--c:var(--rep)}.barcode .hum,.stories .hum{--c:var(--hum)}
+.bar{left:calc((var(--from) - var(--start))/var(--years)*100%);right:calc(100% - (var(--to) - var(--start))/var(--years)*100%);height:1.15rem;border-radius:1rem}
+.bar.ongoing{right:0;border-radius:1rem 0 0 1rem;clip-path:polygon(0 0,calc(100% - .8rem) 0,100% 50%,calc(100% - .8rem) 100%,0 100%)}
+.bar.earlier{left:0;border-radius:0 1rem 1rem 0;background:linear-gradient(90deg,transparent,var(--c) 70%)}
+.dot{left:calc((var(--at) - var(--start))/var(--years)*100%);width:1.15rem;height:1.15rem;margin-left:-.575rem;border-radius:50%}
+.covid .bar::before{content:"";position:absolute;inset:50% auto auto 50%;width:2.3rem;height:2.3rem;translate:-50% -50%;background:url(assets/covid.svg) center/contain no-repeat}
 .barcode a:hover .name,.barcode a:focus-visible .name{color:var(--c);text-decoration:underline;text-underline-offset:.2em}
 .barcode a:hover .bar,.barcode a:focus-visible .bar{height:1.7rem}
-.axis{display:grid;grid-template-columns:repeat(var(--years),1fr);margin-left:9.5rem;font-family:var(--sans);color:var(--soft);padding-top:.5rem;font-variant-numeric:tabular-nums}
-.key{display:flex;flex-wrap:wrap;gap:.4rem 1.75rem;margin:1.6rem 0 0 9.5rem;font-family:var(--sans)}
-.key span::before{content:"";display:inline-block;width:1.5rem;height:.6rem;margin-right:.55rem;background:var(--c)}
-.key .edu{--c:var(--ink)}.key .rep{--c:var(--rep)}.key .hum{--c:var(--hum)}
+
+/* The years as a quiver */
+.quiver{display:grid;grid-template-columns:repeat(var(--years),1fr);margin-left:var(--label);font-family:var(--sans);font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.quiver li{position:relative;padding-top:1.5rem;translate:0 0}
+.quiver li::before{content:"";position:absolute;left:-.35rem;top:.35rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--ink)}
+.quiver li::after{content:"";position:absolute;left:.75rem;right:.6rem;top:.35rem;height:.75rem;background:var(--ink);clip-path:polygon(0 42%,calc(100% - .6rem) 42%,calc(100% - .6rem) 5%,100% 50%,calc(100% - .6rem) 95%,calc(100% - .6rem) 58%,0 58%)}
+.quiver li{text-indent:-.35rem}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1.75rem;margin:1.8rem 0 0 var(--label);font-family:var(--sans)}
+.key span{display:inline-flex;align-items:center}
+.key span::before{content:"";width:1.6rem;height:.8rem;margin-right:.55rem;border-radius:1rem;background:var(--c)}
+.key .covid::before{width:1.5rem;height:1.5rem;border-radius:0;background:url(assets/covid.svg) center/contain no-repeat}
+.aside{margin:1rem 0 0 var(--label);max-width:62ch;color:var(--soft);font-size:.95rem}
 
 /* Stories */
 .stories{padding-top:clamp(1rem,3vw,2rem)}
@@ -62,6 +71,7 @@ article+article{border-top:1px solid var(--line)}
 h3{font-size:clamp(1.45rem,2.9vw,1.95rem);font-weight:600;letter-spacing:-.015em;margin-bottom:1.1rem;max-width:26ch}
 .story p{max-width:66ch}
 article:target h3{color:var(--c)}
+.exp .date{color:var(--rep)}
 figure{margin:1.9rem 0}
 figure img{display:block;width:100%;height:auto}
 figcaption{font-family:var(--sans);color:var(--soft);line-height:1.45;margin-top:.8rem;max-width:66ch}
@@ -88,7 +98,8 @@ footer{border-top:1px solid var(--line);padding-block:1.75rem 3rem;font-family:v
   .facts p{margin-bottom:.35rem}
   .barcode a{grid-template-columns:1fr;padding-top:.5rem}
   .track{height:1.9rem}
-  .axis,.key{margin-left:0}
+  .covid .bar::before{width:1.8rem;height:1.8rem}
+  .quiver,.key,.aside{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 @media print{.work{box-shadow:none}}

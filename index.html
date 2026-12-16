@@ -19,7 +19,7 @@
 
     <p>I grew up in a remote town in the Himalayas, in a family of teachers. That upbringing left me drawn to evolving natural systems whose structure is real but not directly visible, and to the slow work of finding out what that structure is.</p>
 
-    <p>My interests sit along two axes. The first is <strong class="rep">representation learning</strong>: as a computer scientist, I am drawn to the theory behind it, to what learned representations can express, what they are invariant to, and what they discard, questions that geometry and topology are well suited to answer. I want to study them in two domains: multi-scale biological data and the mechanisms by which AI systems learn. The second is <strong class="hum">human-centred AI</strong>: whether AI systems are aligned with the goals of the people they serve, how they encode human intent, and how they can preserve human agency and creativity during interaction.</p>
+    <p>My interests sit along two axes. The first is <strong>representation learning</strong>: as a computer scientist, I am drawn to the theory behind it, to what learned representations can express, what they are invariant to, and what they discard, questions that geometry and topology are well suited to answer. I want to study them in two domains: multi-scale biological data and the mechanisms by which AI systems learn. The second is <strong>human-centred AI</strong>: whether AI systems are aligned with the goals of the people they serve, how they encode human intent, and how they can preserve human agency and creativity during interaction.</p>
 
     <p>I am currently a Research Fellow in the PROSE team at Microsoft, where I work on agentic AI and human-AI interaction. My research focuses on building AI agents that can learn from demonstrated experience, acquire and reuse skills, and adapt their behaviour across tasks and environments. I graduated in Computer Science and Engineering from IIT Roorkee in 2025.</p>
 
@@ -47,7 +47,7 @@
       a bar:          <i class="bar" style="--from:2024.42;--to:2024.83"></i>
       still going:    <i class="bar ongoing" style="--from:2025.5"></i>
       a single event: <i class="dot" style="--at:2026.53"></i>
-    class "edu" = education (navy), "rep" = representation learning (blue), "hum" = human-centred AI (red).
+    classes: "edu" education, "exp" experience, "train" other training, "covid" COVID.
     The axis runs 2021 to 2027; change --start and --years in style.css to extend it.
   -->
   <ol class="barcode">
@@ -55,37 +55,47 @@
       <span class="name">School</span>
       <span class="track"><i class="bar earlier" style="--to:2021.5"></i></span>
       <span class="when">Until 2021</span></a></li>
+    <li><a class="covid" href="#exam">
+      <span class="name">JEE prep</span>
+      <span class="track"><i class="bar" style="--from:2021.5;--to:2021.83"></i></span>
+      <span class="when">2021, between school and college</span></a></li>
     <li><a class="edu" href="#iitr">
       <span class="name">IIT Roorkee</span>
       <span class="track"><i class="bar" style="--from:2021.83;--to:2025.42"></i></span>
       <span class="when">2021 to 2025</span></a></li>
-    <li><a class="rep" href="#mitochondria">
+    <li><a class="exp" href="#mitochondria">
       <span class="name">Mitochondria</span>
       <span class="track"><i class="bar" style="--from:2024.08;--to:2025.33"></i></span>
       <span class="when">Feb 2024 to Apr 2025</span></a></li>
-    <li><a class="rep" href="#quivers">
+    <li><a class="exp" href="#quivers">
       <span class="name">Quivers</span>
       <span class="track"><i class="bar" style="--from:2024.33;--to:2024.58"></i></span>
       <span class="when">May to Jul 2024</span></a></li>
-    <li><a class="rep" href="#jets">
+    <li><a class="train" href="#uqam">
+      <span class="name">UQAM, Montréal</span>
+      <span class="track"><i class="dot" style="--at:2024.43"></i></span>
+      <span class="when">Jun 2024</span></a></li>
+    <li><a class="exp" href="#jets">
       <span class="name">Particle jets</span>
       <span class="track"><i class="bar" style="--from:2024.42;--to:2024.83"></i><i class="bar ongoing" style="--from:2026.75"></i></span>
       <span class="when">Jun to Oct 2024, again from Oct 2026</span></a></li>
-    <li><a class="rep" href="#radiology">
+    <li><a class="exp" href="#radiology">
       <span class="name">X-ray reports</span>
       <span class="track"><i class="bar" style="--from:2024.58;--to:2025.33"></i></span>
       <span class="when">Aug 2024 to Apr 2025</span></a></li>
-    <li><a class="hum" href="#microsoft">
+    <li><a class="exp" href="#microsoft">
       <span class="name">Microsoft</span>
       <span class="track"><i class="bar ongoing" style="--from:2025.5"></i></span>
       <span class="when">Since Jul 2025</span></a></li>
-    <li><a class="rep" href="#logml">
-      <span class="name">LOGML</span>
+    <li><a class="train" href="#logml">
+      <span class="name">LOGML, London</span>
       <span class="track"><i class="dot" style="--at:2026.53"></i></span>
       <span class="when">Jul 2026</span></a></li>
   </ol>
-  <div class="axis" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-  <p class="key"><span class="edu">Education</span> <span class="rep">Representation learning</span> <span class="hum">Human-centred AI</span></p>
+  <!-- the years, drawn as a quiver: dots joined by arrows -->
+  <ol class="quiver" aria-hidden="true"><li>2021</li><li>2022</li><li>2023</li><li>2024</li><li>2025</li><li>2026</li></ol>
+  <p class="key"><span class="edu">Education</span> <span class="exp">Experience</span> <span class="train">Other training</span> <span class="covid">COVID</span></p>
+  <p class="aside">For the quiver-minded: the years form a line of dots and arrows, and by Gabriel’s theorem its representations break up into bars like these.</p>
 </section>
 
 <section class="stories" aria-label="Stories">
@@ -97,11 +107,25 @@
     </div>
     <div class="story">
       <h3>School</h3>
-      <p>I grew up and studied in Solan, in the lower Himalayas. I finished first in my class of 108, and my JEE Advanced rank turned out to be the best in Himachal Pradesh that year.</p>
+      <p>I grew up and studied in Solan, in the lower Himalayas. I finished first in my class of 108.</p>
       <dl class="marks">
         <div><dt>Class 12 (CBSE)</dt><dd>95.8%</dd></div>
         <div><dt>Mathematics</dt><dd>100/100</dd></div>
         <div><dt>Computer Science</dt><dd>100/100</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article id="exam" class="covid">
+    <div class="facts">
+      <p class="date">2021</p>
+      <p>Between school and college, in the middle of COVID</p>
+    </div>
+    <div class="story">
+      <h3>JEE prep</h3>
+      <p>School was over. The pandemic was not. So I did the sensible thing and prepared for the world’s most competitive exam. (Ask anyone who has sat it.)</p>
+      <p>It went well: my rank turned out to be the best in Himachal Pradesh that year.</p>
+      <dl class="marks">
         <div><dt>JEE Advanced 2021</dt><dd>Rank 2659</dd></div>
         <div><dt>JEE Main</dt><dd>99.3 percentile</dd></div>
       </dl>
@@ -119,7 +143,7 @@
     </div>
   </article>
 
-  <article id="mitochondria" class="rep">
+  <article id="mitochondria" class="exp">
     <div class="facts">
       <p class="date">Feb 2024 to Apr 2025</p>
       <p>Undergraduate Research Assistant, SinglaLab, IIT Roorkee<br>with Dr. Jitin Singla, Akhil Punia and Manan Garg</p>
@@ -140,7 +164,7 @@
     </div>
   </article>
 
-  <article id="quivers" class="rep">
+  <article id="quivers" class="exp">
     <div class="facts">
       <p class="date">May to Jul 2024</p>
       <p>Université de Sherbrooke, Québec<br>Mitacs Globalink internship with Prof. Thomas Brüstle</p>
@@ -148,14 +172,24 @@
     <div class="story">
       <h3>Quivers</h3>
       <p>I spent a summer in Québec asking if a neural network could be written as a quiver: a set of dots and arrows, with algebra on top. For image networks, the idea broke. Finding out why led me to topology, and I never quite left.</p>
-      <p>I took the work to a summer school in Montréal, where I was the only non-mathematician. A topologist told me the field needed more people like me. That has stayed with me.</p>
+    </div>
+  </article>
+
+  <article id="uqam" class="train">
+    <div class="facts">
+      <p class="date">Jun 2024</p>
+      <p>Summer school on Applications of Representation Theory, UQAM</p>
+    </div>
+    <div class="story">
+      <h3>UQAM, Montréal</h3>
+      <p>I took my quivers to a summer school in Montréal and presented a poster there, as the only non-mathematician in the room. A topologist told me the field needed more people like me. That has stayed with me.</p>
       <ul class="links">
         <li><a href="https://sites.google.com/view/montreal-rep-summer-school2024">Summer school</a></li>
       </ul>
     </div>
   </article>
 
-  <article id="jets" class="rep">
+  <article id="jets" class="exp">
     <div class="facts">
       <p class="date">Jun to Oct 2024<br>Again from Oct 2026</p>
       <p>Google Summer of Code, ML4Sci<br>with Tom Magorsch and Prof. Sergei Gleyzer</p>
@@ -176,7 +210,7 @@
     </div>
   </article>
 
-  <article id="radiology" class="rep">
+  <article id="radiology" class="exp">
     <div class="facts">
       <p class="date">Aug 2024 to Apr 2025</p>
       <p>Bachelor’s thesis, IIT Roorkee<br>with Dr. Aparajita Khan and Dr. Jitin Singla</p>
@@ -190,7 +224,7 @@
     </div>
   </article>
 
-  <article id="microsoft" class="hum">
+  <article id="microsoft" class="exp">
     <div class="facts">
       <p class="date">Since Jul 2025</p>
       <p>PROSE, Microsoft, India<br>in Sumit Gulwani’s research team</p>
@@ -208,13 +242,13 @@
     </div>
   </article>
 
-  <article id="logml" class="rep">
+  <article id="logml" class="train">
     <div class="facts">
       <p class="date">Jul 2026</p>
       <p>London Geometry and Machine Learning summer school, Imperial College London</p>
     </div>
     <div class="story">
-      <h3>LOGML</h3>
+      <h3>LOGML, London</h3>
       <p>I never fully left geometry behind, so I spent a week with it in London. I worked on a project that uses singular learning theory to ask questions about AI safety.</p>
       <ul class="links">
         <li><a href="https://logml.ai/">Summer school</a></li>
