@@ -13,6 +13,7 @@ It will appear at https://darthrevan07.github.io/.
 ## Edit
 
 - **Photo:** replace `assets/profile.jpg`, keeping the same name. A portrait crop of about 4:5 works best.
+- **CV and report:** replace `files/cv.pdf` and `files/jet-classification-report.pdf`, keeping the same names. Leave the referees out of the public CV.
 - **Text:** everything is in `index.html`.
 - **Timeline:** each project is one line in the `barcode` list in `index.html`. The comment above it explains the dates.
 - **Colours and type:** the variables at the top of `style.css`.
