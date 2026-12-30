@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why averaging persistence diagrams is hard | Tanmay Bakshi</title>
+<meta name="description" content="A step-by-step example of why the space of persistence diagrams has non-linear geometry, and why averages in it are badly behaved.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.page{width:min(1080px,100% - 3rem);margin-inline:auto;padding-block:1.75rem 1rem}
+.page p,.page ul,.page ol{max-width:66ch}
+.back{font-family:var(--sans);font-weight:500}
+.page h1{font-size:clamp(2.2rem,5.4vw,3.5rem);margin:clamp(1.75rem,4vw,3rem) 0 1.2rem;max-width:18ch}
+.page h2{font-size:clamp(1.45rem,2.9vw,1.95rem);margin:clamp(2.75rem,6vw,4rem) 0 1rem}
+.page h3{font-size:1.3rem;margin:2.4rem 0 .7rem;max-width:none}
+.page li+li{margin-top:.5rem}
+.eq{font-size:1.15rem;margin:1.2rem 0;padding-left:1.5rem}
+.page figure{margin:1.5rem 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem clamp(1.5rem,4vw,3rem);max-width:820px}
+.pair figure{min-width:0;margin:1rem 0}
+.one{max-width:390px}
+figure svg{display:block;width:100%;height:auto;font:400 15px var(--sans);fill:var(--soft)}
+svg .b{fill:var(--ink);font-weight:600}
+.ax{fill:none;stroke:#aab6c9}.dg{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 4}.ln{stroke:var(--soft);stroke-width:2}
+.key2{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;font-family:var(--sans);color:var(--soft);margin:1rem 0 0}
+.key2 span{display:inline-flex;align-items:center;gap:.45rem}
+.try{background:var(--wash);padding:1.25rem clamp(1rem,3vw,2rem) 1.5rem;margin:1.5rem 0;max-width:860px}
+.try label{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;font-family:var(--sans);font-weight:600}
+.try input{flex:1 1 240px;accent-color:var(--rep);min-height:2rem}
+.try output{min-width:3.5rem;font-variant-numeric:tabular-nums}
+.try .say{font-family:var(--sans);margin:.6rem 0 0;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-bottom:1.4rem}
+table{border-collapse:collapse;font-family:var(--sans);font-variant-numeric:tabular-nums;min-width:min(30rem,100%)}
+th,td{text-align:left;vertical-align:top;padding:.55rem 2rem .55rem 0;border-top:1px solid var(--line)}
+thead th{border-top:0;color:var(--soft);font-weight:500}
+@media (max-width:620px){.pair{grid-template-columns:1fr}th,td{padding-right:.8rem;font-size:.95rem}.eq{padding-left:0;font-size:1.05rem}}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../">Tanmay Bakshi</a>
+  <h1>Why averaging persistence diagrams is hard</h1>
+  <p>Most of statistics starts with an average. Persistence diagrams have a sensible distance between them, but the space they live in is not flat, and averages in it can split in two or jump. Two diagrams with two points each are enough to see why.</p>
+
+  <h2>What we would like the space to be</h2>
+  <h3>Linear geometry</h3>
+  <p>Here, a space has linear geometry if it works like ordinary space, ℝⁿ, or its infinite-dimensional version, a Hilbert space:</p>
+  <ul>
+    <li>Objects can be added, subtracted and scaled.</li>
+    <li>The distance between x and y is the length of x − y, and lengths come from an inner product.</li>
+  </ul>
+  <p>Between any two objects there is then exactly one shortest path, a straight line, and exactly one halfway point.</p>
+  <figure class="one"><svg viewBox="0 0 350 210" role="img" aria-label="Two points x and y in the plane, joined by one straight line with one midpoint."><line x1="70" y1="160" x2="280" y2="50" class="ln"/><circle cx="70.0" cy="160.0" r="9" fill="#2f6fd0"/><rect x="272.0" y="42.0" width="16" height="16" fill="#d9730d"/><path d="M175.0 94.0l11 11l-11 11l-11 -11Z" fill="#1b2a4a" stroke="#fff" stroke-width="2"/><text x="70.0" y="190.0" text-anchor="middle" class="b">x</text><text x="280.0" y="32.0" text-anchor="middle" class="b">y</text><text x="192.0" y="128.0" text-anchor="start" class="b">(x + y)/2</text></svg><figcaption>In a flat space, x and y have one shortest path and one midpoint.</figcaption></figure>
+  <h3>A well-behaved space</h3>
+  <p>For averaging, “well behaved” means three things:</p>
+  <ol>
+    <li><strong>A mean exists.</strong></li>
+    <li><strong>It is unique.</strong> The same data can’t have two different means.</li>
+    <li><strong>It is stable.</strong> A small change in the data makes only a small change in the mean.</li>
+  </ol>
+  <p>ℝⁿ has all three. If you move one of two points by 0.02, their mean moves by exactly 0.01.</p>
+
+  <h2>Building the example</h2>
+  <h3>Step 1. Two diagrams</h3>
+  <p>A persistence diagram is a collection of points (birth, death), one for each feature, together with every point on the diagonal, repeated as often as needed. Take two diagrams with two features each:</p>
+  <p class="eq">D<sub>1</sub> = {(0, 10), (1, 11)}<br>D<sub>2</sub> = {(1, 10), (0, 11)}</p>
+  <div class="pair">
+    <figure><svg viewBox="0 0 390 375" role="img" aria-label="Diagram D1 with points (0, 10) and (1, 11), far above the diagonal."><path d="M50 25V325H350" class="ax"/><path d="M50 325L338 37" class="dg"/><text x="268.4" y="142.6" text-anchor="start">birth = death</text><text x="50.0" y="345.0" text-anchor="middle">0</text><text x="42.0" y="330.0" text-anchor="end">0</text><text x="146.0" y="345.0" text-anchor="middle">4</text><text x="42.0" y="234.0" text-anchor="end">4</text><text x="242.0" y="345.0" text-anchor="middle">8</text><text x="42.0" y="138.0" text-anchor="end">8</text><text x="338.0" y="345.0" text-anchor="middle">12</text><text x="42.0" y="42.0" text-anchor="end">12</text><text x="200.0" y="366.0" text-anchor="middle">Birth</text><text transform="translate(14 175) rotate(-90)" text-anchor="middle">Death</text><circle cx="50.0" cy="85.0" r="8" fill="#2f6fd0"/><text x="63.0" y="101.0" text-anchor="start" class="b">(0, 10)</text><circle cx="74.0" cy="61.0" r="8" fill="#2f6fd0"/><text x="87.0" y="55.0" text-anchor="start" class="b">(1, 11)</text></svg><figcaption>D<sub>1</sub></figcaption></figure>
+    <figure><svg viewBox="0 0 390 375" role="img" aria-label="Diagram D2 with points (1, 10) and (0, 11), far above the diagonal."><path d="M50 25V325H350" class="ax"/><path d="M50 325L338 37" class="dg"/><text x="268.4" y="142.6" text-anchor="start">birth = death</text><text x="50.0" y="345.0" text-anchor="middle">0</text><text x="42.0" y="330.0" text-anchor="end">0</text><text x="146.0" y="345.0" text-anchor="middle">4</text><text x="42.0" y="234.0" text-anchor="end">4</text><text x="242.0" y="345.0" text-anchor="middle">8</text><text x="42.0" y="138.0" text-anchor="end">8</text><text x="338.0" y="345.0" text-anchor="middle">12</text><text x="42.0" y="42.0" text-anchor="end">12</text><text x="200.0" y="366.0" text-anchor="middle">Birth</text><text transform="translate(14 175) rotate(-90)" text-anchor="middle">Death</text><rect x="67.0" y="78.0" width="14" height="14" fill="#d9730d"/><text x="87.0" y="101.0" text-anchor="start" class="b">(1, 10)</text><rect x="43.0" y="54.0" width="14" height="14" fill="#d9730d"/><text x="63.0" y="55.0" text-anchor="start" class="b">(0, 11)</text></svg><figcaption>D<sub>2</sub></figcaption></figure>
+  </div>
+  <p>The average of the <em>points</em> inside each diagram is (0.5, 10.5) for both, so it can’t tell them apart. We want an average of the <em>diagrams</em>, treating each one as a single object.</p>
+
+  <h3>Step 2. Put them together</h3>
+  <p>Zoom in and overlay them. The four points are the corners of a square with side 1, and each diagram holds two opposite corners.</p>
+  <figure class="one"><svg viewBox="0 0 350 340" role="img" aria-label="Zoomed overlay: the points of D1 and D2 are opposite corners of a unit square."><path d="M35 30V290H320" class="ax"/><text x="75.0" y="310.0" text-anchor="middle">0</text><text x="265.0" y="310.0" text-anchor="middle">1</text><text x="27.0" y="260.0" text-anchor="end">10</text><text x="27.0" y="70.0" text-anchor="end">11</text><text x="170.0" y="332.0" text-anchor="middle">Birth</text><text transform="translate(12 160) rotate(-90)" text-anchor="middle">Death</text><circle cx="75.0" cy="255.0" r="9" fill="#2f6fd0"/><circle cx="265.0" cy="65.0" r="9" fill="#2f6fd0"/><rect x="257.0" y="247.0" width="16" height="16" fill="#d9730d"/><rect x="67.0" y="57.0" width="16" height="16" fill="#d9730d"/><text x="89.0" y="241.0" text-anchor="start" class="b">(0, 10)</text><text x="251.0" y="89.0" text-anchor="end" class="b">(1, 11)</text><text x="251.0" y="241.0" text-anchor="end" class="b">(1, 10)</text><text x="89.0" y="89.0" text-anchor="start" class="b">(0, 11)</text></svg></figure>
+
+  <h3>Step 3. Measure the distance</h3>
+  <p>To compare two diagrams, pair up their points. Any point can also be paired with the diagonal, as if that feature were deleted. The cost of a pairing is the sum of the squared distances moved, and the 2-Wasserstein distance W<sub>2</sub> is the square root of the cheapest cost.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Pairing</th><th scope="col">Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Across: (0, 10) with (1, 10), and (1, 11) with (0, 11)</td><td>1 + 1 = <strong>2</strong></td></tr>
+      <tr><td>Up and down: (0, 10) with (0, 11), and (1, 11) with (1, 10)</td><td>1 + 1 = <strong>2</strong></td></tr>
+      <tr><td>Everything with the diagonal</td><td>50 + 50 + 40.5 + 60.5 = 201</td></tr>
+    </tbody>
+  </table></div>
+  <p>Pairings that send only some points to the diagonal are also far more expensive than 2. So two different pairings tie for cheapest, and W<sub>2</sub>(D<sub>1</sub>, D<sub>2</sub>) = √2.</p>
+
+  <h3>Step 4. Find the mean</h3>
+  <p>We can’t add diagrams, so we need a definition of the mean that uses only distance. The Fréchet mean is the diagram M that makes the total squared distance as small as possible:</p>
+  <p class="eq">W<sub>2</sub>(D<sub>1</sub>, M)² + W<sub>2</sub>(D<sub>2</sub>, M)²</p>
+  <p>In ℝⁿ this gives the usual average. For two diagrams, it gives the point halfway along a cheapest pairing. We have two of those, so we get two means:</p>
+  <div class="pair">
+    <figure><svg viewBox="0 0 350 340" role="img" aria-label="Pairing across gives the mean with points (0.5, 10) and (0.5, 11)."><path d="M35 30V290H320" class="ax"/><text x="75.0" y="310.0" text-anchor="middle">0</text><text x="265.0" y="310.0" text-anchor="middle">1</text><text x="27.0" y="260.0" text-anchor="end">10</text><text x="27.0" y="70.0" text-anchor="end">11</text><text x="170.0" y="332.0" text-anchor="middle">Birth</text><text transform="translate(12 160) rotate(-90)" text-anchor="middle">Death</text><line x1="75" y1="255" x2="265" y2="255" class="ln"/><line x1="265" y1="65" x2="75" y2="65" class="ln"/><circle cx="75.0" cy="255.0" r="9" fill="#2f6fd0"/><circle cx="265.0" cy="65.0" r="9" fill="#2f6fd0"/><rect x="257.0" y="247.0" width="16" height="16" fill="#d9730d"/><rect x="67.0" y="57.0" width="16" height="16" fill="#d9730d"/><path d="M170.0 244.0l11 11l-11 11l-11 -11Z" fill="#1b2a4a" stroke="#fff" stroke-width="2"/><path d="M170.0 54.0l11 11l-11 11l-11 -11Z" fill="#1b2a4a" stroke="#fff" stroke-width="2"/></svg><figcaption>Pair across: M = {(0.5, 10), (0.5, 11)}</figcaption></figure>
+    <figure><svg viewBox="0 0 350 340" role="img" aria-label="Pairing up and down gives the mean with points (0, 10.5) and (1, 10.5)."><path d="M35 30V290H320" class="ax"/><text x="75.0" y="310.0" text-anchor="middle">0</text><text x="265.0" y="310.0" text-anchor="middle">1</text><text x="27.0" y="260.0" text-anchor="end">10</text><text x="27.0" y="70.0" text-anchor="end">11</text><text x="170.0" y="332.0" text-anchor="middle">Birth</text><text transform="translate(12 160) rotate(-90)" text-anchor="middle">Death</text><line x1="75" y1="255" x2="75" y2="65" class="ln"/><line x1="265" y1="65" x2="265" y2="255" class="ln"/><circle cx="75.0" cy="255.0" r="9" fill="#2f6fd0"/><circle cx="265.0" cy="65.0" r="9" fill="#2f6fd0"/><rect x="257.0" y="247.0" width="16" height="16" fill="#d9730d"/><rect x="67.0" y="57.0" width="16" height="16" fill="#d9730d"/><path d="M75.0 149.0l11 11l-11 11l-11 -11Z" fill="#1b2a4a" stroke="#fff" stroke-width="2"/><path d="M265.0 149.0l11 11l-11 11l-11 -11Z" fill="#1b2a4a" stroke="#fff" stroke-width="2"/></svg><figcaption>Pair up and down: M′ = {(0, 10.5), (1, 10.5)}</figcaption></figure>
+  </div>
+  <p>Each is at distance √2/2 from both diagrams, so each has a total of ½ + ½ = 1. Nothing can do better: by the triangle inequality, the two distances add up to at least √2, so their squares add up to at least 1.</p>
+
+  <h2>Why the geometry is non-linear</h2>
+  <p>Now lay the two pairings side by side and move along them. Both are shortest paths from D<sub>1</sub> to D<sub>2</sub>.</p>
+  <div class="try">
+    <label>Progress from D₁ to D₂ <input id="t" type="range" min="0" max="100" step="5" value="50"><output id="to">50%</output></label>
+    <div class="pair"><figure><div id="p1"></div><figcaption>Path 1: across</figcaption></figure><figure><div id="p2"></div><figcaption>Path 2: up and down</figcaption></figure></div>
+    <p class="key2"><span><svg width="18" height="18" aria-hidden="true"><circle cx="9.0" cy="9.0" r="7" fill="#2f6fd0"/></svg>D₁</span><span><svg width="18" height="18" aria-hidden="true"><rect x="3.0" y="3.0" width="12" height="12" fill="#d9730d"/></svg>D₂</span><span><svg width="20" height="20" aria-hidden="true"><path d="M10.0 2.0l8 8l-8 8l-8 -8Z" fill="#1b2a4a" stroke="#fff" stroke-width="2"/></svg>The diagram in between</span></p>
+    <p class="say" id="ts" aria-live="polite"></p>
+  </div>
+  <p>At 50% there are two different halfway diagrams, M and M′. In a linear space that is impossible. Suppose m and m′ are both halfway between x and y. The parallelogram law gives</p>
+  <p class="eq">‖m − m′‖² = 2‖x − m‖² + 2‖x − m′‖² − ‖2x − m − m′‖²</p>
+  <p>The first two terms add up to ‖x − y‖². Both points are also at half that distance from y, so the same law at y gives</p>
+  <p class="eq">‖m − m′‖² = ‖x − y‖² − ‖2y − m − m′‖²</p>
+  <p>Now 2x − m − m′ and 2y − m − m′ differ by 2(x − y), so at least one of them has length ‖x − y‖ or more. That forces ‖m − m′‖ = 0, so m = m′.</p>
+  <p>But M and M′ are a distance 1 apart. So no map can place persistence diagrams in a Hilbert space and keep every W<sub>2</sub> distance the same, however many dimensions it has.</p>
+  <p>A globe has the same problem. Every line of longitude is a shortest path from the North Pole to the South Pole, and every point on the equator is halfway. The comparison is a fair one: under W<sub>2</sub>, the space of diagrams is known to have <a href="https://arxiv.org/abs/1206.2790">non-negative curvature</a>, as a sphere does.</p>
+
+  <h2>Why the space is poorly behaved</h2>
+  <p>Check the three wishes from the start. A mean exists, but we have just seen that it isn’t unique. It isn’t stable either. Move one point of D<sub>2</sub> from (1, 10) to (1, 10 + ε) and watch the mean as ε crosses zero.</p>
+  <div class="try">
+    <label>Nudge ε <input id="n" type="range" min="-20" max="20" step="1" value="-4"><output id="no"></output></label>
+    <div class="pair"><figure><div id="p3"></div></figure><figure><div id="p4"></div></figure></div>
+    <p class="key2"><span><svg width="18" height="18" aria-hidden="true"><circle cx="9.0" cy="9.0" r="7" fill="#2f6fd0"/></svg>D₁</span><span><svg width="18" height="18" aria-hidden="true"><rect x="3.0" y="3.0" width="12" height="12" fill="#d9730d"/></svg>D₂</span><span><svg width="20" height="20" aria-hidden="true"><path d="M10.0 2.0l8 8l-8 8l-8 -8Z" fill="#1b2a4a" stroke="#fff" stroke-width="2"/></svg>Mean</span></p>
+    <p class="say" id="ns" aria-live="polite"></p>
+  </div>
+  <p>Going from ε = −0.01 to ε = 0.01 moves the data by 0.02, but the mean moves by about 1. The reason is the pairing: the mean sits halfway along the cheapest one, and the cheapest one switches at zero.</p>
+  <p>For statistics this is a real problem. Two labs could measure almost the same data and report very different average diagrams. That these means need not be unique or continuous is <a href="https://arxiv.org/abs/1307.6530">well known</a>.</p>
+
+  <h2>How bad is it?</h2>
+  <p>Exact ties are special. Most pairs of diagrams have one cheapest pairing and so one mean, though a near-tie can still make it jump. <a href="https://arxiv.org/abs/2207.03943">Cao and Monod</a> give a geometric condition under which the mean of a set of diagrams is unique.</p>
+  <p>The space also has good properties. It is <a href="https://doi.org/10.1088/0266-5611/27/12/124007">complete and separable</a>, so probability distributions on it make sense. It is the linear tools that fail.</p>
+  <p>There are two common ways around this:</p>
+  <ul>
+    <li><strong>Turn each diagram into a function,</strong> such as a persistence landscape or a rank function. Functions can be added and averaged, at the price of changing some distances.</li>
+    <li><strong>Treat the points as the data.</strong> Single points (birth, death) do live in the ordinary plane, so a Gaussian mixture can be fitted to them. That is what happens in <a href="../em-persistence/">EM on a persistence diagram</a>.</li>
+  </ul>
+</main>
+<footer><p>Tanmay Bakshi. <a href="mailto:tanmayb0709@gmail.com">tanmayb0709@gmail.com</a></p></footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i),X=b=>75+b*190,Y=d=>255-(d-10)*190,A='#2f6fd0',B='#d9730d',f2=v=>v.toFixed(2).replace('-','−');
+const txt=(x,y,s,a,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(c?' class="'+c+'"':'')+'>'+s+'</text>';
+const dia=(b,d,h)=>'<path d="M'+X(b)+' '+(Y(d)-11)+'l11 11l-11 11l-11 -11Z" fill="'+(h?'#fff':'#1b2a4a')+'" stroke="'+(h?'#1b2a4a':'#fff')+'" stroke-width="2"/>';
+const axes='<path d="M35 30V295H320" class="ax"/>'+txt(75,315,0)+txt(265,315,1)+txt(27,260,10,'end')+txt(27,70,11,'end')+txt(170,335,'Birth')+'<text transform="translate(12 160) rotate(-90)" text-anchor="middle">Death</text>';
+const plot=(id,lines,marks,e,label)=>{
+  let o=axes;
+  lines.forEach(m=>o+='<line x1="'+X(m[0])+'" y1="'+Y(m[1])+'" x2="'+X(m[2])+'" y2="'+Y(m[3])+'" class="ln"/>');
+  [[0,10],[1,11]].forEach(p=>o+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="9" fill="'+A+'"/>');
+  [[1,10+e],[0,11]].forEach(p=>o+='<rect x="'+(X(p[0])-8)+'" y="'+(Y(p[1])-8)+'" width="16" height="16" fill="'+B+'"/>');
+  marks.forEach(p=>o+=dia(p[0],p[1],p[2]));
+  $(id).innerHTML='<svg viewBox="0 0 350 342" role="img" aria-label="'+label+'">'+o+'</svg>';
+};
+const across=e=>[[0,10,1,10+e],[1,11,0,11]],updown=e=>[[0,10,0,11],[1,11,1,10+e]];
+const at=(L,t,h)=>L.map(m=>[m[0]+(m[2]-m[0])*t,m[1]+(m[3]-m[1])*t,h]);
+const show=P=>'{'+P.map(p=>'('+(+p[0].toFixed(2))+', '+(+p[1].toFixed(3))+')').join(', ')+'}';
+function path(){
+  const t=+$('t').value/100;
+  plot('p1',across(0),at(across(0),t),0,'Path across, '+Math.round(t*100)+'% of the way');
+  plot('p2',updown(0),at(updown(0),t),0,'Path up and down, '+Math.round(t*100)+'% of the way');
+  $('to').textContent=Math.round(t*100)+'%';
+  $('ts').textContent='On both paths, the distance to D₁ is '+f2(t*Math.SQRT2)+' and the distance to D₂ is '+f2((1-t)*Math.SQRT2)+'.';
+}
+function nudge(){
+  const e=+$('n').value/100,h=2+e*e,v=1+(1-e)*(1-e),a=at(across(e),.5),u=at(updown(e),.5,e===0);
+  const L=e<0?across(e):e>0?updown(e):across(e).concat(updown(e)),M=e<0?a:e>0?u:a.concat(u);
+  plot('p3',L,M,e,'Mean of the two diagrams for this nudge');
+  const bar=(y,n,c,w)=>txt(20,y,n+(w?(e===0?' (tied)':' (cheapest)'):''),'start',w?'b':'')+'<rect x="20" y="'+(y+10)+'" width="'+(c*100).toFixed(1)+'" height="20" fill="'+(w?'#1b2a4a':'#b4c0d3')+'"/>'+txt(28+c*100,y+26,c.toFixed(2),'start','b');
+  $('p4').innerHTML='<svg viewBox="0 0 350 342" role="img" aria-label="Cost of pairing across '+h.toFixed(2)+', up and down '+v.toFixed(2)+'">'+txt(20,70,'Cost of each pairing','start')+bar(115,'Across',h,e<=0)+bar(200,'Up and down',v,e>=0)+'</svg>';
+  $('no').textContent=f2(e);
+  $('ns').textContent=e===0?'Two means tie: '+show(a)+' (solid) and '+show(u)+' (hollow).':'Mean: '+show(M)+'.';
+}
+$('t').addEventListener('input',path);$('n').addEventListener('input',nudge);path();nudge();
+})();
+</script>
+</body>
+</html>
