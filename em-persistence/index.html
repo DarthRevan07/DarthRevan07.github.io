@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EM on a persistence diagram | Tanmay Bakshi</title>
+<meta name="description" content="Two videos of the EM algorithm fitting a Gaussian mixture to the same simulated persistence diagram, with and without persistence weights.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.page{width:min(1080px,100% - 3rem);margin-inline:auto;padding-block:1.75rem 1rem}
+.page p,.page ul{max-width:66ch}
+.back{font-family:var(--sans);font-weight:500}
+.page h1{font-size:clamp(2.2rem,5.4vw,3.5rem);margin:clamp(1.75rem,4vw,3rem) 0 1.2rem;max-width:18ch}
+.page h2{font-size:clamp(1.45rem,2.9vw,1.95rem);margin:clamp(2.25rem,5vw,3.25rem) 0 1rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem clamp(1.5rem,4vw,3rem);margin-top:1.25rem}
+.pair figure{margin:0;min-width:0}
+.pair video{display:block;width:100%;height:auto;aspect-ratio:1080/1350;object-fit:contain;object-position:top;background:#fff;border:1px solid var(--line)}
+.play{font:600 1rem/1 var(--sans);color:#fff;background:var(--ink);border:0;padding:.8rem 1.2rem;margin-top:.8rem;cursor:pointer}
+.play:hover{background:var(--rep)}.play:focus-visible{outline:3px solid var(--rep);outline-offset:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-family:var(--sans);font-variant-numeric:tabular-nums;min-width:min(30rem,100%)}
+th,td{text-align:left;padding:.55rem 2rem .55rem 0;border-top:1px solid var(--line)}
+thead th{border-top:0;color:var(--soft);font-weight:500}
+tbody th{font-weight:600}
+.page ul:not(.links) li+li{margin-top:.5rem}
+@media (max-width:620px){.pair{grid-template-columns:1fr}th,td{padding-right:.8rem;font-size:.95rem}}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../">Tanmay Bakshi</a>
+  <h1>EM on a persistence diagram</h1>
+  <p>Both videos fit two Gaussians, A and B, to the same 66 simulated points, from the same starting guess. The only difference is whether each point is weighted by its persistence, death minus birth.</p>
+  <button class="play" id="both" type="button">Play both together</button>
+
+  <div class="pair">
+    <figure>
+      <video id="off" src="weights-off.mp4" poster="weights-off.jpg" controls muted playsinline preload="metadata" aria-label="EM with weights off. Both means are pulled away from the real groups, towards the diagonal."></video>
+      <figcaption>Weights off. Noise near the diagonal drags both means away from the real groups.</figcaption>
+    </figure>
+    <figure>
+      <video id="on" src="weights-on.mp4" poster="weights-on.jpg" controls muted playsinline preload="metadata" aria-label="EM with weights on. Both means settle close to the real groups."></video>
+      <figcaption>Weights on. The same noise barely pulls, so both means settle close to the real groups.</figcaption>
+    </figure>
+  </div>
+
+  <h2>How to read them</h2>
+  <ul>
+    <li>Each dot is one feature, placed at its birth and death. The dashed line is birth = death.</li>
+    <li>White diamonds mark the true centres of the two real groups, 16 points each. The other 34 points are noise near the diagonal.</li>
+    <li>Coloured crosses are the current means of A and B. Each ellipse is one standard deviation of its covariance Σ.</li>
+    <li>In the E-step, dots take the colour of the Gaussian that probably owns them. In the M-step, A and B move to fit the dots they own.</li>
+    <li>With weights on, dot area shows the weight.</li>
+  </ul>
+
+  <h2>Where they end up</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Mean (birth, death)</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">True centres</th><td>(1.60, 5.20)</td><td>(3.40, 8.20)</td></tr>
+      <tr><th scope="row">Weights off</th><td>(2.14, 3.98)</td><td>(4.95, 7.58)</td></tr>
+      <tr><th scope="row">Weights on</th><td>(1.66, 4.83)</td><td>(3.51, 8.40)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What the weights don’t fix</h2>
+  <p>EM only finds a local peak, so the start matters. From 200 random starts, the two real groups were kept apart 151 times with weights on and 99 times with weights off.</p>
+  <p>In the other runs, one Gaussian covered the noise and the other covered both real groups. With only two Gaussians, that was the highest log-likelihood any run reached, in both settings. The weights reduce the pull of noise on a mean, but they don’t stop a Gaussian from being spent on it. Adding a third Gaussian gives the noise one of its own.</p>
+  <p>The two log-likelihoods come from different models, so they shouldn’t be compared with each other.</p>
+
+  <h2>The model</h2>
+  <p>A point x with weight w is drawn from Gaussian k with mean μ<sub>k</sub> and covariance Σ<sub>k</sub>/w. With weights off, every w is 1. This is the weighting used in the Topological Gaussian Mixture Model of <a href="https://arxiv.org/abs/2408.13685">Wang, Song, Batsivari, Bonnet and Monod</a>, who apply it to bone marrow vessels in leukaemia. The data here are simulated and are not theirs.</p>
+  <ul class="links">
+    <li><a href="code/em_model.py">Model and data</a></li>
+    <li><a href="code/make_videos.py">Video script</a></li>
+    <li><a href="code/compare_starts.py">Random starts</a></li>
+  </ul>
+</main>
+<footer><p>Tanmay Bakshi. <a href="mailto:tanmayb0709@gmail.com">tanmayb0709@gmail.com</a></p></footer>
+<script>
+const off=document.getElementById('off'),on=document.getElementById('on'),b=document.getElementById('both');
+b.addEventListener('click',()=>{
+  if(!off.paused||!on.paused){off.pause();on.pause();return}
+  if(off.ended||on.ended){off.currentTime=0}
+  on.currentTime=off.currentTime;off.play();on.play();
+});
+const label=()=>{b.textContent=(off.paused&&on.paused)?'Play both together':'Pause both'};
+for(const v of [off,on])for(const e of ['play','pause','ended'])v.addEventListener(e,label);
+</script>
+</body>
+</html>
