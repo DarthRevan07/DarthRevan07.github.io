@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What makes a function tame? | Tanmay Bakshi</title>
+<meta name="description" content="A short video on tame functions: flooding a function and counting how often the topology changes.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.page{width:min(1080px,100% - 3rem);margin-inline:auto;padding-block:1.75rem 1rem}
+.page p,.page ul,.page ol{max-width:66ch}
+.back{font-family:var(--sans);font-weight:500}
+.page h1{font-size:clamp(2.2rem,5.4vw,3.5rem);margin:clamp(1.75rem,4vw,3rem) 0 1.2rem;max-width:18ch}
+.page h2{font-size:clamp(1.45rem,2.9vw,1.95rem);margin:clamp(2.25rem,5vw,3.25rem) 0 1rem}
+.page li+li{margin-top:.5rem}
+.page .links li+li{margin-top:0}
+.page video{display:block;width:100%;height:auto;aspect-ratio:16/10.4;object-fit:contain;object-position:top;background:#fff;border:1px solid var(--line)}
+.eq{font-size:1.15rem;margin:1.2rem 0;padding-left:1.5rem}
+table{border-collapse:collapse;font-family:var(--sans);font-variant-numeric:tabular-nums;min-width:min(30rem,100%);margin-bottom:1.4rem}
+th,td{text-align:left;padding:.55rem 2rem .55rem 0;border-top:1px solid var(--line)}
+thead th{border-top:0;color:var(--soft);font-weight:500}
+@media (max-width:620px){.page video{aspect-ratio:16/12.5}.eq{padding-left:0;font-size:1.05rem}th,td{padding-right:.8rem;font-size:.95rem}}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../">Tanmay Bakshi</a>
+  <h1>What makes a function tame?</h1>
+  <p>Think of a function as a landscape and slowly flood it. As the water rises, separate pools appear and merge. A function is tame if this happens only finitely many times, and there are only finitely many features at any moment.</p>
+  <figure>
+    <video src="tame-functions.mp4" poster="tame-functions.jpg" controls muted playsinline preload="metadata" aria-label="A function with two valleys is flooded and its topology changes three times. Then x sin(1/x) is flooded, and the number of pieces grows without end as the water nears level 0."></video>
+    <figcaption>49 seconds, no sound. The bars on the right record when each piece appears and disappears.</figcaption>
+  </figure>
+
+  <h2>The definition</h2>
+  <p>Take a function f from a space X to the real numbers. The part of X under water at level a is the sublevel set:</p>
+  <p class="eq">X<sub>a</sub> = {x in X : f(x) ≤ a}</p>
+  <p>A homological critical value is a level where the homology of X<sub>a</sub> changes. The function f is tame if:</p>
+  <ol>
+    <li>it has finitely many homological critical values, and</li>
+    <li>the homology of X<sub>a</sub> is finite-dimensional at every level a, in every degree.</li>
+  </ol>
+
+  <h2>A tame function</h2>
+  <p>The first function in the video joins the heights 3, 0, 2, 1, 3 with straight lines. Its topology changes three times:</p>
+  <table>
+    <thead><tr><th scope="col">Level</th><th scope="col">What happens</th><th scope="col">Pieces</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>The first valley appears</td><td>1</td></tr>
+      <tr><td>1</td><td>The second valley appears</td><td>2</td></tr>
+      <tr><td>2</td><td>The two merge</td><td>1</td></tr>
+    </tbody>
+  </table>
+  <p>When two pieces merge, the younger one dies. So the persistence diagram has two points, (0, ∞) and (1, 2).</p>
+
+  <h2>A function that isn’t tame</h2>
+  <p>Now take f(x) = x·sin(1/x) on [0, 1], with f(0) = 0. It is continuous, but it wiggles infinitely often near x = 0, and every valley has its own depth.</p>
+  <ul>
+    <li>Each valley adds a critical value, so there are infinitely many of them, piling up just below 0.</li>
+    <li>At any level below 0, only finitely many valleys are under water. At level 0, there are infinitely many separate pieces.</li>
+  </ul>
+  <p>Both conditions fail. Zooming in shows why: the first function soon looks like a straight line or a single corner, but this one has more valleys at every scale.</p>
+
+  <h2>Why it matters</h2>
+  <p>A tame function has a persistence diagram with finitely many points off the diagonal. For two continuous tame functions f and g on the same space X (one that can be triangulated), the <a href="https://doi.org/10.1007/s00454-006-1276-5">stability theorem</a> of Cohen-Steiner, Edelsbrunner and Harer compares their diagrams:</p>
+  <p class="eq">d<sub>B</sub>(Dgm(f), Dgm(g)) ≤ sup |f(x) − g(x)|</p>
+  <p>Here d<sub>B</sub> is the bottleneck distance. If g is a noisy copy of f, and the noise is never more than ε, then no point of the diagram has to move by more than ε.</p>
+  <p>So diagrams are stable. Averaging them is another matter: see <a href="../diagram-space/">Why averaging persistence diagrams is hard</a>.</p>
+  <ul class="links"><li><a href="code/make_video.py">Video script</a></li></ul>
+</main>
+<footer><p>Tanmay Bakshi. <a href="mailto:tanmayb0709@gmail.com">tanmayb0709@gmail.com</a></p></footer>
+</body>
+</html>
